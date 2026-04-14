@@ -1,0 +1,210 @@
+APPLICATION FLOW (ALL PAGE NAVIGATION)
+
+Goal:
+Define exactly how users move through the app for both:
+1. Gig Workers (Consumers)
+2. Businesses (Lenders)
+
+--------------------------------------------------
+GLOBAL ENTRY POINT
+--------------------------------------------------
+
+START → AUTH PAGE
+
+/auth/auth.html
+
+User selects:
+- Gig Worker
+- Business
+
+--------------------------------------------------
+AUTH FLOW
+--------------------------------------------------
+
+AUTH PAGE:
+- Login OR Sign Up
+
+IF SIGN UP:
+    → Go to SUBSCRIPTION PAGE
+
+/frontend/subscription/pricing.html
+
+After selecting plan:
+    → Redirect based on role
+
+IF LOGIN:
+    → Redirect based on role
+
+--------------------------------------------------
+CONSUMER FLOW (GIG WORKER)
+--------------------------------------------------
+
+LOGIN/SIGNUP → (role = Gig Worker)
+
+→ LANDING PAGE
+
+/frontend/landing/landing.html
+
+--------------------------------------------------
+
+LANDING PAGE OPTIONS:
+
+1. CONNECT BANK
+   - Opens modal (connectModal.js)
+   - User closes modal
+   - Remains on landing page
+
+2. UPLOAD DATA
+   → Goes to upload interface (or triggers upload component)
+   → After upload success:
+
+   → DASHBOARD
+
+/frontend/dashboard/dashboard.html
+
+--------------------------------------------------
+
+DASHBOARD PAGE:
+
+User sees:
+- Gig Stability Score
+- Income chart
+- Breakdown
+- Forecast
+- Insights
+- (Button) - Apply to lender 
+   Should open list of lenders underneath this - can select multiple etc.....
+
+OPTIONS:
+
+1. VIEW LOAN READINESS
+   → /frontend/loan/loan.html
+
+2. LOG OUT
+   → /auth/auth.html
+
+--------------------------------------------------
+
+LOAN READINESS PAGE:
+
+User sees:
+- Approval probability
+- Suggested rate
+- Risk explanation
+
+OPTIONS:
+
+1. BACK TO DASHBOARD
+   → /frontend/dashboard/dashboard.html
+
+--------------------------------------------------
+
+END CONSUMER FLOW
+
+--------------------------------------------------
+BUSINESS FLOW (LENDER)
+--------------------------------------------------
+
+LOGIN/SIGNUP → (role = Business)
+
+→ LENDER DASHBOARD
+
+/frontend/lender/lender.html
+
+--------------------------------------------------
+
+LENDER DASHBOARD:
+
+User sees:
+- List of applicants
+- Columns:
+  - Name
+  - Score
+  - Risk
+  - Income
+
+OPTIONS:
+
+1. CLICK APPLICANT
+   → /frontend/lender/applicant.html
+
+2. LOG OUT
+   → /auth/auth.html
+
+--------------------------------------------------
+
+APPLICANT DETAIL PAGE:
+
+User sees:
+- Income chart
+- Breakdown
+- Score explanation
+- Add more TBD 
+
+OPTIONS:
+
+1. BACK TO LENDER DASHBOARD
+   → /frontend/lender/lender.html
+
+--------------------------------------------------
+
+END BUSINESS FLOW
+
+--------------------------------------------------
+SUBSCRIPTION FLOW
+--------------------------------------------------
+
+ONLY triggered from SIGN UP
+
+/auth/auth.html
+    ↓
+/frontend/subscription/pricing.html
+
+User selects plan:
+    ↓
+Redirect to:
+    - Consumer → landing page
+    - Business → lender dashboard
+
+--------------------------------------------------
+DEMO FLOW (CRITICAL)
+--------------------------------------------------
+
+1. Login as Gig Worker
+2. Go to Landing Page
+3. Click "Connect Bank"
+4. Open modal → close modal
+5. Upload CSV
+6. Go to Dashboard
+7. Go to Loan Readiness
+8. Apply to lender 
+9. Log out
+
+10. Login as Business
+11. Go to Lender Dashboard
+12. Should see new gig worker (demo applicant) on screen now 
+13. Click applicant
+14. View details
+15. log out 
+
+--------------------------------------------------
+IMPORTANT RULES
+--------------------------------------------------
+
+1. Role determines navigation:
+   - Gig Worker → consumer flow
+   - Business → lender flow
+
+2. Subscription page ONLY appears on sign up
+
+3. Upload must lead to dashboard
+
+4. All navigation must be clickable and working
+
+--------------------------------------------------
+GOAL
+--------------------------------------------------
+
+Every page must connect cleanly.
+No dead ends.
+Demo must follow exact flow above.

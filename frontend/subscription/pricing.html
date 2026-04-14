@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basis — Choose a Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-primary:    #002060;
+      --color-primary-mid:#1E3A7A;
+      --color-secondary:  #D1E2F3;
+      --color-tertiary:   #C8E6C9;
+      --color-tertiary-dark: #2D6A4F;
+      --color-danger:     #C62828;
+      --color-neutral-bg: #F5F5F5;
+      --color-surface:    #FFFFFF;
+      --color-border:     #E0E0E0;
+      --color-text-1:     #1A1A2E;
+      --color-text-2:     #546E7A;
+      --color-text-3:     #90A4AE;
+      --font: 'DM Sans', system-ui, sans-serif;
+      --font-display: 'Libre Baskerville', Georgia, serif;
+    }
+
+    body {
+      background-color: var(--color-neutral-bg);
+      color: var(--color-text-1);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .logo-wrap {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.hidden { display: none; }
+
+    .modal {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--color-text-2);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { color: var(--color-text-1); }
+
+    .modal .form-group { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--color-text-2);
+      margin-bottom: 6px;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-1);
+      font-family: var(--font);
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--color-text-1);
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--color-text-2);
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .plans-grid {
+      display: flex;
+      gap: 24px;
+      width: 100%;
+      max-width: 860px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      flex: 1;
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .plan-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 4px 16px rgba(0,32,96,0.1);
+    }
+
+    .plan-card.recommended {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 2px var(--color-primary), 0 4px 20px rgba(0,32,96,0.12);
+    }
+
+    .badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--color-primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-2);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .plan-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-text-1);
+      margin-bottom: 6px;
+    }
+
+    .plan-card.recommended .plan-title {
+      color: var(--color-primary);
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--color-text-1);
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+
+    .plan-price span {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--color-text-2);
+    }
+
+    .plan-period {
+      font-size: 13px;
+      color: var(--color-text-2);
+      margin-bottom: 28px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin-bottom: 24px;
+    }
+
+    .feature-list {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 28px;
+    }
+
+    .feature-list li {
+      font-size: 14px;
+      color: var(--color-text-1);
+      padding: 6px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.4;
+    }
+
+    .feature-list li::before {
+      content: '';
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      margin-top: 1px;
+      background-color: var(--color-primary);
+      border-radius: 50%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 10px;
+    }
+
+    .select-btn {
+      width: 100%;
+      padding: 13px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      background-color: var(--color-neutral-bg);
+      color: var(--color-text-1);
+    }
+
+    .select-btn:hover { background-color: var(--color-border); }
+
+    .plan-card.recommended .select-btn {
+      background-color: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+    }
+
+    .plan-card.recommended .select-btn:hover {
+      background-color: var(--color-primary-mid);
+    }
+
+    @media (max-width: 640px) {
+      .plans-grid { flex-direction: column; max-width: 420px; }
+      .plan-card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+
+<!-- PAYMENT MODAL -->
+<div id="payment-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Enter Payment Details</h3>
+      <button id="close-modal" class="modal-close">&times;</button>
+    </div>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input id="card-name" type="text" placeholder="John Smith" />
+    </div>
+
+    <div class="form-group">
+      <label>Card Number</label>
+      <input id="card-number" type="text" placeholder="1234 5678 9012 3456" />
+    </div>
+
+    <div class="form-group">
+      <label>Expiry Date</label>
+      <input id="card-expiry" type="text" placeholder="MM/YY" />
+    </div>
+
+    <div class="form-group">
+      <label>CVV</label>
+      <input id="card-cvv" type="text" placeholder="123" />
+    </div>
+
+    <button id="pay-btn" class="select-btn">Pay & Continue</button>
+  </div>
+</div>
+
+<body>
+  <div class="logo-wrap"><span style="font-family:'DM Sans',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.1em;color:#002060;">BASIS</span></div>
+  <h1 class="page-title">Choose your plan</h1>
+  <p class="page-subtitle">Get started for free or unlock the full Basis experience</p>
+
+  <div class="plans-grid" id="plans-grid">
+    <!-- Rendered by pricing.js -->
+  </div>
+
+  <script src="pricing.js"></script>
+</body>
+</html>

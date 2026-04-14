@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basis — Enterprise Pricing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-primary:    #002060;
+      --color-primary-mid:#1E3A7A;
+      --color-secondary:  #D1E2F3;
+      --color-tertiary:   #C8E6C9;
+      --color-tertiary-dark: #2D6A4F;
+      --color-danger:     #C62828;
+      --color-neutral-bg: #F5F5F5;
+      --color-surface:    #FFFFFF;
+      --color-border:     #E0E0E0;
+      --color-text-1:     #1A1A2E;
+      --color-text-2:     #546E7A;
+      --color-text-3:     #90A4AE;
+      --font: 'DM Sans', system-ui, sans-serif;
+      --font-display: 'Libre Baskerville', Georgia, serif;
+    }
+
+    body {
+      background-color: var(--color-neutral-bg);
+      color: var(--color-text-1);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .logo-wrap {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      text-align: center;
+      font-size: 13px;
+      color: var(--color-text-2);
+      margin-bottom: 48px;
+    }
+
+    .layout {
+      display: flex;
+      gap: 32px;
+      width: 100%;
+      max-width: 900px;
+      align-items: flex-start;
+    }
+
+    /* Plan card */
+    .plan-card {
+      flex: 1;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .plan-badge {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .plan-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-text-1);
+      margin-bottom: 8px;
+    }
+
+    .plan-pricing {
+      font-size: 14px;
+      color: var(--color-text-2);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .plan-pricing .highlight {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin-bottom: 24px;
+    }
+
+    .value-props {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .value-props li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--color-text-1);
+      line-height: 1.4;
+    }
+
+    .check-dot {
+      display: block;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      background-color: var(--color-primary);
+      border-radius: 50%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 10px;
+      margin-top: 1px;
+    }
+
+    .prop-label {
+      font-weight: 600;
+      color: var(--color-text-1);
+    }
+
+    /* Contact form card */
+    .form-card {
+      flex: 1;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .form-card h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-text-1);
+      margin-bottom: 6px;
+    }
+
+    .form-card .sub {
+      font-size: 13px;
+      color: var(--color-text-2);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--color-text-2);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      color: var(--color-text-1);
+      font-family: var(--font);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    select option {
+      background-color: var(--color-surface);
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--color-primary);
+    }
+
+    .inline-error {
+      font-size: 12px;
+      color: var(--color-danger);
+      margin-top: 8px;
+      display: none;
+    }
+
+    .inline-error.visible {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--color-primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--color-primary-mid);
+    }
+
+    /* Confirmation state */
+    .confirmation {
+      display: none;
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .confirmation.visible {
+      display: block;
+    }
+
+    .confirm-check {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--color-tertiary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .confirm-check svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .confirmation h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-text-1);
+      margin-bottom: 12px;
+    }
+
+    .confirmation p {
+      font-size: 14px;
+      color: var(--color-text-2);
+      line-height: 1.6;
+    }
+
+    .confirmation a {
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .confirmation a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+      .layout {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-wrap"><span style="font-family:'DM Sans',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.1em;color:#002060;">BASIS</span></div>
+  <div class="tagline">Enterprise income intelligence for lenders</div>
+
+  <div class="layout">
+
+    <!-- Plan overview -->
+    <div class="plan-card">
+      <div class="plan-badge">Enterprise</div>
+      <div class="plan-name">Basis for Lenders</div>
+      <div class="plan-pricing">
+        <span class="highlight">Custom pricing</span> — licensed per business.<br />
+        Contact our sales team for a tailored quote.
+      </div>
+      <hr class="divider" />
+      <ul class="value-props">
+        <li>
+          <span class="check-dot" aria-hidden="true"></span>
+          <span><span class="prop-label">Verified Income Intelligence</span> — real-time earnings data pulled directly from gig platforms, validated at the source.</span>
+        </li>
+        <li>
+          <span class="check-dot" aria-hidden="true"></span>
+          <span><span class="prop-label">GSS Scoring</span> — proprietary Gig Stability Score quantifying income reliability and consistency over time.</span>
+        </li>
+        <li>
+          <span class="check-dot" aria-hidden="true"></span>
+          <span><span class="prop-label">Real-Time Applicant Data</span> — live profiles with up-to-date platform earnings, not self-reported estimates.</span>
+        </li>
+        <li>
+          <span class="check-dot" aria-hidden="true"></span>
+          <span><span class="prop-label">Multi-Platform Coverage</span> — aggregates income across Uber, Lyft, DoorDash, Instacart, and more.</span>
+        </li>
+        <li>
+          <span class="check-dot" aria-hidden="true"></span>
+          <span><span class="prop-label">Compliance-Ready</span> — data formatted for underwriting workflows with full audit trails.</span>
+        </li>
+        <li>
+          <span class="check-dot" aria-hidden="true"></span>
+          <span><span class="prop-label">API &amp; Dashboard Access</span> — integrate into your LOS or use the Basis lender portal.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Contact / interest form -->
+    <div class="form-card">
+      <h2>Get in touch</h2>
+      <p class="sub">Basis sells enterprise licenses on a per-business basis. Tell us about your organization and our sales team will reach out.</p>
+
+      <form id="contact-form" novalidate>
+        <div class="form-group">
+          <label for="contact-name">Full Name</label>
+          <input type="text" id="contact-name" placeholder="Jane Smith" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="contact-company">Company</label>
+          <input type="text" id="contact-company" placeholder="Acme Financial" />
+        </div>
+        <div class="form-group">
+          <label for="contact-email">Work Email</label>
+          <input type="email" id="contact-email" placeholder="jane@acmefinancial.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="contact-type">Organization Type</label>
+          <select id="contact-type">
+            <option value="" disabled selected>Select one…</option>
+            <option value="bank">Bank or Credit Union</option>
+            <option value="fintech">Fintech Lender</option>
+            <option value="auto">Auto Finance</option>
+            <option value="mortgage">Mortgage / HELOC</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="inline-error" id="form-error"></div>
+        <button type="submit" class="submit-btn">Request Access</button>
+      </form>
+
+      <div class="confirmation" id="confirmation" aria-live="polite">
+        <div class="confirm-check">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12l5 5L19 7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Thanks for your interest.</h3>
+        <p>
+          Basis sells enterprise licenses on a per-business basis — our sales team will be in touch shortly.<br /><br />
+          In the meantime, reach us at <a href="mailto:sales@getbasis.io">sales@getbasis.io</a>.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="pricing.js"></script>
+</body>
+</html>

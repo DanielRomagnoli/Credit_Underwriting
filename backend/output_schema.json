@@ -1,0 +1,19 @@
+{
+  "gss_score": 72,
+  "risk_level": "Medium",
+  "monthly_income": [3000, 4200, 3800],
+  "income_breakdown": {
+    "Uber": 40,
+    "DoorDash": 30,
+    "Freelance": 30
+  },
+  "forecast": {
+    "expected": 4200,
+    "low": 3100,
+    "high": 5000
+  },
+  "insights": [
+    "Income volatility is high",
+    "Diversification could improve score"
+  ]
+}

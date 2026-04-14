@@ -1,0 +1,323 @@
+FRONTEND BUILD ORDER (COOPER)
+
+Goal:
+Build UI step-by-step in the correct order.
+Do NOT skip steps.
+Test each step before moving on.
+
+--------------------------------------------------
+STEP 1 — BASIC SETUP
+--------------------------------------------------
+
+Files:
+/frontend/index.html
+/frontend/main.js
+/frontend/styles.css
+
+Tasks:
+- Create basic HTML page
+- Link main.js
+- Confirm page loads in browser
+
+Test:
+- Open browser → page renders
+- Console has NO errors
+
+****** DONE *********
+--------------------------------------------------
+STEP 2 — MOCK DATA
+--------------------------------------------------
+
+File:
+/frontend/data/mockData.js
+
+Tasks:
+- Paste provided mock data
+- Export it correctly
+
+Test:
+- Console.log(mockData)
+- Data appears in browser console
+
+*******DONE ********
+
+--------------------------------------------------
+STEP 3 — AUTH PAGE
+--------------------------------------------------
+
+Files:
+/frontend/auth/auth.html
+/frontend/auth/login.js
+
+Tasks:
+- Build login + signup UI
+- Add role selection:
+  - Gig Worker
+  - Business
+
+Test:
+- Buttons clickable
+- Console logs role selection
+
+******** DONE ********
+
+--------------------------------------------------
+STEP 4 — SUBSCRIPTION PAGE
+--------------------------------------------------
+
+Files:
+/frontend/subscription/pricing.html
+/frontend/subscription/pricing.js
+
+Tasks:
+- Create plan selection page
+- Add "Select Plan" button
+
+Flow:
+- From signup → go here
+- After selection → redirect based on role
+
+Test:
+- Click → redirect works
+
+*******DONE********* 
+
+--------------------------------------------------
+STEP 5 — LANDING PAGE
+--------------------------------------------------
+
+Files:
+/frontend/landing/landing.html
+/frontend/landing/landing.js
+
+Tasks:
+- Add:
+  - Connect Bank button
+  - Upload Data button
+
+Test:
+- Buttons clickable
+
+*******DONE********
+
+--------------------------------------------------
+STEP 6 — CONNECT BANK MODAL
+--------------------------------------------------
+
+File:
+/frontend/components/connectModal.js
+
+Tasks:
+- Build popup modal
+- Show:
+  - RBC
+  - TD
+  - Scotiabank
+  - BMO
+- Add close button
+
+Test:
+- Open modal
+- Close modal
+
+*****DONE****** 
+
+--------------------------------------------------
+STEP 7 — FILE UPLOAD COMPONENT
+--------------------------------------------------
+
+File:
+/frontend/components/upload.js
+
+Tasks:
+- Drag & drop area
+- Upload button
+
+Flow:
+- After upload → go to dashboard
+
+Test:
+- Upload triggers redirect
+
+******DONE***** 
+
+--------------------------------------------------
+STEP 8 — DASHBOARD (STRUCTURE)
+--------------------------------------------------
+
+Files:
+/frontend/dashboard/dashboard.html
+/frontend/dashboard/dashboard.js
+
+Tasks:
+- Create layout:
+  - Score section
+  - Chart section
+  - Breakdown section
+  - Forecast section
+  - Insights section
+
+Test:
+- Page loads with placeholders
+
+*****DONE******
+
+--------------------------------------------------
+STEP 9 — SCORE CARD
+--------------------------------------------------
+
+File:
+/frontend/dashboard/components/scoreCard.js
+
+Tasks:
+- Display:
+  mockData.gss_score
+  mockData.risk_level
+
+Test:
+- Change mockData → UI updates
+
+*****DONE******
+
+--------------------------------------------------
+STEP 10 — INCOME CHART
+--------------------------------------------------
+
+File:
+/frontend/dashboard/components/incomeChart.js
+
+Tasks:
+- Use:
+  mockData.monthly_income
+
+Test:
+- Data logs correctly
+- Chart renders
+
+****DONE***** 
+
+--------------------------------------------------
+STEP 11 — BREAKDOWN CHART
+--------------------------------------------------
+
+File:
+/frontend/dashboard/components/breakdownchart.js
+/frontend/dashboard/components/breakdownchart.html
+
+Tasks:
+- Use:
+  mockData.income_breakdown
+
+Test:
+- Data logs correctly
+- Chart renders
+
+
+*****DONE******
+
+--------------------------------------------------
+STEP 12 — FORECAST BOX
+--------------------------------------------------
+
+File:
+/frontend/dashboard/components/forecastBox.js
+/frontend/dashboard/components/forecastBox.html
+
+Tasks:
+- Display:
+  expected
+  low
+  high
+
+Test:
+- Values show correctly
+
+******DONE***** 
+
+--------------------------------------------------
+STEP 13 — INSIGHTS BOX
+--------------------------------------------------
+
+File:
+/frontend/dashboard/components/insightsBox.js
+/frontend/dashboard/components/insightsBox.html
+
+Tasks:
+- Display:
+  mockData.insights
+
+Test:
+- List appears correctly
+
+*******DONE********
+
+--------------------------------------------------
+STEP 15 — LENDER DASHBOARD
+--------------------------------------------------
+
+Files:
+/frontend/lender/lender.html
+/frontend/lender/lender.js
+
+Tasks:
+- Table:
+  name
+  score
+  risk
+  income
+
+Test:
+- Table renders
+- Clickable rows
+
+*******DONE****** 
+
+--------------------------------------------------
+STEP 16 — APPLICANT PAGE
+--------------------------------------------------
+
+Files:
+/frontend/lender/applicant.html
+/frontend/lender/applicant.js
+
+Tasks:
+- Show:
+  chart
+  breakdown
+  explanation
+
+Flow:
+- From lender → go here
+- Back → lender
+
+Test:
+- Navigation works
+
+******DONE********
+
+--------------------------------------------------
+STEP 17 — ROUTING
+--------------------------------------------------
+
+File:
+/frontend/router.js
+
+Tasks:
+- Handle navigation:
+  login → landing
+  landing → dashboard
+  dashboard → loan
+  lender → applicant
+
+Test:
+- All flows work end-to-end
+
+
+--------------------------------------------------
+STEP 18 — IF TIME
+--------------------------------------------------
+Add a ML function update to have macro functions 
+  This would also likely need to be country specific, would require user input selection 
+  Can just say our demo is for Canadian user 
+
+Use Ai to generate insights in ML model 

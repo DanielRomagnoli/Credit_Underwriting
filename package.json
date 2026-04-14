@@ -1,0 +1,28 @@
+{
+  "name": "hack-the-globe",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CooperMcKay/Hack-the-Globe.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/CooperMcKay/Hack-the-Globe/issues"
+  },
+  "homepage": "https://github.com/CooperMcKay/Hack-the-Globe#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "csv-parser": "^3.2.0",
+    "express": "^5.2.1",
+    "multer": "^2.1.1"
+  }
+}

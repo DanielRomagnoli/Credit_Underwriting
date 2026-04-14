@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1774211431101,
+    "user_id": "roma9868@mylaurier.ca",
+    "amount": 10,
+    "status": "approved",
+    "createdAt": "2026-03-22T20:30:31.101Z"
+  },
+  {
+    "id": 1774211431301,
+    "user_id": "roma9868@mylaurier.ca",
+    "amount": 100,
+    "status": "rejected",
+    "createdAt": "2026-03-22T20:30:31.301Z"
+  },
+  {
+    "id": 1774216256992,
+    "user_id": "guido.romagnoli@gmail.com",
+    "amount": 1,
+    "status": "approved",
+    "createdAt": "2026-03-22T21:50:56.992Z"
+  },
+  {
+    "id": 1774216257186,
+    "user_id": "guido.romagnoli@gmail.com",
+    "amount": 50,
+    "status": "rejected",
+    "createdAt": "2026-03-22T21:50:57.186Z"
+  },
+  {
+    "id": 1774632992631,
+    "user_id": "tylergreenwood@gmail.com",
+    "amount": 2,
+    "status": "approved",
+    "createdAt": "2026-03-27T17:36:32.631Z"
+  },
+  {
+    "id": 1774632993006,
+    "user_id": "tylergreenwood@gmail.com",
+    "amount": 100,
+    "status": "rejected",
+    "createdAt": "2026-03-27T17:36:33.006Z"
+  }
+]

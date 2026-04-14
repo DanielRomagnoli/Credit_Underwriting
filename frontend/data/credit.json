@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1774211414898,
+    "user_id": "roma9868@mylaurier.ca",
+    "amount": 1000,
+    "type": "Revolving",
+    "createdAt": "2026-03-22T20:30:14.898Z"
+  },
+  {
+    "id": 1774211423750,
+    "user_id": "roma9868@mylaurier.ca",
+    "amount": 5000,
+    "type": "Installment",
+    "createdAt": "2026-03-22T20:30:23.750Z"
+  },
+  {
+    "id": 1774216245843,
+    "user_id": "guido.romagnoli@gmail.com",
+    "amount": 4000,
+    "type": "Installment",
+    "createdAt": "2026-03-22T21:50:45.843Z"
+  }
+]

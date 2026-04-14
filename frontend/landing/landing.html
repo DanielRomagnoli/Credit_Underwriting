@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basis — Income Identity for Gig Workers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --color-primary:       #002060;
+      --color-primary-mid:   #1E3A7A;
+      --color-secondary:     #D1E2F3;
+      --color-tertiary:      #C8E6C9;
+      --color-tertiary-dark: #2D6A4F;
+      --color-danger:        #C62828;
+      --color-neutral-bg:    #F5F5F5;
+      --color-surface:       #FFFFFF;
+      --color-border:        #E0E0E0;
+      --color-text-1:        #1A1A2E;
+      --color-text-2:        #546E7A;
+      --color-text-3:        #90A4AE;
+      --font-display: 'Libre Baskerville', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--color-neutral-bg);
+      color: var(--color-text-1);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Layout helpers ── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.hidden {
+      display: none;
+    }
+
+    .modal {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 28px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--color-text-2);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.2s, transform 0.15s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn--primary {
+      background: var(--color-primary);
+      color: #fff;
+      padding: 11px 22px;
+    }
+
+    .btn--primary:hover {
+      background: var(--color-primary-mid);
+      transform: translateY(-1px);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--color-primary);
+      border: 1.5px solid var(--color-primary);
+      padding: 11px 22px;
+    }
+
+    .btn--outline:hover {
+      background: var(--color-secondary);
+      transform: translateY(-1px);
+    }
+
+    .btn--hero {
+      padding: 14px 32px;
+      font-size: 1rem;
+      border-radius: 8px;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: 64px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav__logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      background-color: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      overflow: hidden;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+    }
+
+    .hero__eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      background: var(--color-secondary);
+      border: 1px solid var(--color-primary);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.1s forwards;
+    }
+
+    .hero__headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--color-text-1);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.25s forwards;
+    }
+
+    .hero__headline em {
+      font-style: italic;
+      color: var(--color-primary);
+    }
+
+    .hero__subhead {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 400;
+      color: var(--color-text-2);
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.4s forwards;
+    }
+
+    .hero__ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.55s forwards;
+    }
+
+    .hero__trust {
+      font-size: 0.85rem;
+      color: var(--color-text-2);
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.7s forwards;
+    }
+
+    .hero__trust strong {
+      color: var(--color-text-1);
+      font-weight: 600;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════════════
+       SOCIAL PROOF BAR
+    ═══════════════════════════════════════ */
+    .proof-bar {
+      background: var(--color-surface);
+      border-top: 3px solid var(--color-primary);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .proof-bar__inner {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 32px 24px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .proof-tile {
+      text-align: center;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .proof-tile__number {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--color-primary);
+      display: block;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .proof-tile__label {
+      font-size: 0.85rem;
+      color: var(--color-text-2);
+    }
+
+    .proof-bar__divider {
+      width: 1px;
+      height: 48px;
+      background: var(--color-border);
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════
+       HOW IT WORKS
+    ═══════════════════════════════════════ */
+    .how {
+      padding: 96px 0 112px;
+      background: var(--color-neutral-bg);
+    }
+
+    .how__label {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+    }
+
+    .how__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: -0.02em;
+      margin-bottom: 64px;
+      color: var(--color-text-1);
+    }
+
+    .how__steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    .how__steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: calc(16.67% + 12px);
+      right: calc(16.67% + 12px);
+      height: 1px;
+      background: var(--color-border);
+      z-index: 0;
+    }
+
+    .step-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 32px 28px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 4px 16px rgba(0,32,96,0.10);
+    }
+
+    .step-card__num {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--color-secondary);
+      border: 1px solid var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 20px;
+    }
+
+    .step-card__title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-text-1);
+      margin-bottom: 10px;
+    }
+
+    .step-card__body {
+      font-size: 0.9rem;
+      color: var(--color-text-2);
+      line-height: 1.65;
+    }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    .footer {
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      padding: 28px 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer__copy {
+      font-size: 0.8rem;
+      color: var(--color-text-2);
+    }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .hero__content {
+        text-align: center;
+      }
+
+      .hero__subhead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero__ctas {
+        justify-content: center;
+      }
+
+      .hero__trust {
+        text-align: center;
+      }
+
+      .how__steps {
+        grid-template-columns: 1fr;
+      }
+
+      .how__steps::before {
+        display: none;
+      }
+
+      .proof-bar__divider {
+        display: none;
+      }
+
+      .proof-bar__inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .btn--hero {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav__inner">
+    <div class="nav__logo">
+      <span style="font-family:'DM Sans',sans-serif;font-size:20px;font-weight:700;letter-spacing:0.1em;color:#002060;">BASIS</span>
+    </div>
+    <div class="nav__links">
+      <button class="btn btn--outline" id="cta-nav-connect">Connect Bank</button>
+    </div>
+  </div>
+</nav>
+
+<div id="popup-modal" class="modal-overlay hidden">
+  <div class="modal" style="max-width: 700px; padding: 0;">
+
+    <div class="modal-header" style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-border);">
+      <h3 id="modal-title" style="font-family: 'Libre Baskerville', serif; font-size: 1rem; color: var(--color-text-1);">Modal</h3>
+      <button id="close-modal" class="modal-close">&times;</button>
+    </div>
+
+    <iframe id="modal-frame"
+            style="width: 100%; height: 520px; border: none;">
+    </iframe>
+
+  </div>
+</div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-headline">
+    <div class="container">
+      <div class="hero__content">
+        <span class="hero__eyebrow">Income Identity Platform</span>
+        <h1 class="hero__headline" id="hero-headline">
+          Your income is real.<br /><em>Now prove it.</em>
+        </h1>
+        <p class="hero__subhead">
+          Basis turns gig and variable income into verified financial identity — so lenders see the full picture.
+        </p>
+        <div class="hero__ctas">
+          <button class="btn btn--primary btn--hero" id="cta-connect-bank">Connect Bank</button>
+          <button id="cta-upload-data" class="btn btn--outline btn--hero">Upload Data</button>
+        </div>
+        <p class="hero__trust">
+          <strong>No credit score required.</strong> Works with Uber, DoorDash, Etsy, Shopify &amp; more.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF BAR -->
+  <div class="proof-bar" role="region" aria-label="Platform statistics">
+    <div class="container">
+      <div class="proof-bar__inner">
+        <div class="proof-tile">
+          <span class="proof-tile__number">2.1M+</span>
+          <span class="proof-tile__label">gig workers in Canada</span>
+        </div>
+        <div class="proof-bar__divider" aria-hidden="true"></div>
+        <div class="proof-tile">
+          <span class="proof-tile__number">67%</span>
+          <span class="proof-tile__label">denied by traditional lenders</span>
+        </div>
+        <div class="proof-bar__divider" aria-hidden="true"></div>
+        <div class="proof-tile">
+          <span class="proof-tile__number">84%</span>
+          <span class="proof-tile__label">Basis approval rate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" aria-labelledby="how-title">
+    <div class="container">
+      <p class="how__label">How It Works</p>
+      <h2 class="how__title" id="how-title">Three steps to financial credibility</h2>
+      <div class="how__steps">
+        <div class="step-card">
+          <div class="step-card__num" aria-hidden="true">01</div>
+          <h3 class="step-card__title">Connect or Upload</h3>
+          <p class="step-card__body">Link your bank or upload platform statements from Uber, DoorDash, Etsy, Shopify, and more.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__num" aria-hidden="true">02</div>
+          <h3 class="step-card__title">Basis Scores You</h3>
+          <p class="step-card__body">We calculate your GSS — measuring stability, growth, diversification, and income floor across all sources.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__num" aria-hidden="true">03</div>
+          <h3 class="step-card__title">Share with Lenders</h3>
+          <p class="step-card__body">One-click verified income report, lender-ready. No fax machines, no bureaucracy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span style="font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.1em;color:#002060;opacity:0.7;">BASIS</span>
+      <p class="footer__copy">&copy; 2026 Basis Technologies Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>

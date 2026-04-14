@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basis — Auth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-primary:    #002060;
+      --color-primary-mid:#1E3A7A;
+      --color-secondary:  #D1E2F3;
+      --color-danger:     #C62828;
+      --color-neutral-bg: #F5F5F5;
+      --color-surface:    #FFFFFF;
+      --color-border:     #E0E0E0;
+      --color-text-1:     #1A1A2E;
+      --color-text-2:     #546E7A;
+      --color-text-3:     #90A4AE;
+      --font: 'DM Sans', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--color-neutral-bg);
+      color: var(--color-text-1);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .logo-wrap {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      text-align: center;
+      font-size: 13px;
+      color: var(--color-text-2);
+      margin-bottom: 32px;
+    }
+
+    .tab-row {
+      display: flex;
+      background-color: var(--color-neutral-bg);
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 9px 0;
+      border: none;
+      background: transparent;
+      color: var(--color-text-2);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .tab-btn.active {
+      background-color: var(--color-primary);
+      color: #fff;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--color-text-2);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 11px 14px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      color: var(--color-text-1);
+      font-family: var(--font);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--color-primary);
+    }
+
+    input::placeholder { color: var(--color-text-3); }
+
+    /* Role cards */
+    .role-section {
+      margin-bottom: 18px;
+    }
+
+    .role-section > label {
+      margin-bottom: 10px;
+    }
+
+    .role-cards {
+      display: flex;
+      gap: 12px;
+    }
+
+    .role-card {
+      flex: 1;
+      padding: 14px 12px;
+      background-color: var(--color-neutral-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      user-select: none;
+    }
+
+    .role-card:hover {
+      border-color: var(--color-primary);
+    }
+
+    .role-card.selected {
+      border-color: var(--color-primary);
+      background-color: var(--color-secondary);
+    }
+
+    .role-card .role-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-1);
+      margin-bottom: 4px;
+    }
+
+    .role-card.selected .role-title {
+      color: var(--color-primary);
+    }
+
+    .role-card .role-desc {
+      font-size: 11px;
+      color: var(--color-text-2);
+      line-height: 1.4;
+    }
+
+    .inline-error {
+      font-size: 12px;
+      color: var(--color-danger);
+      margin-top: 8px;
+      display: none;
+    }
+
+    .inline-error.visible {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--color-primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--color-primary-mid);
+    }
+
+    #signup-name-group {
+      display: none;
+    }
+
+    body.signup-mode #signup-name-group {
+      display: block;
+    }
+
+    /* Always show role selection */
+    #role-section {
+      display: block;
+    }
+
+    .lender-pricing-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .lender-pricing-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px; }
+      .role-cards { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo-wrap"><span style="font-family:'DM Sans',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.1em;color:#002060;">BASIS</span></div>
+    <div class="tagline">Income identity for the modern economy</div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" id="tab-login">Login</button>
+      <button class="tab-btn" id="tab-signup">Sign Up</button>
+    </div>
+
+    <form id="auth-form" novalidate>
+      <div class="form-group" id="signup-name-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Jane Smith" autocomplete="name" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+
+      <div class="role-section" id="role-section">
+        <label>Role</label>
+        <div class="role-cards">
+          <div class="role-card" data-role="gig_worker" id="role-gig">
+            <div class="role-title" data-login-label="User Login" data-signup-label="User Signup">User Login</div>
+            <div class="role-desc">Verify and share your income identity</div>
+          </div>
+          <div class="role-card" data-role="business_lender" id="role-biz">
+            <div class="role-title" data-login-label="Lender Login" data-signup-label="Lender Signup">Lender Login</div>
+            <div class="role-desc">Access verified income intelligence</div>
+            <a class="lender-pricing-link" href="../subscription(lender)/pricing.html" onclick="event.stopPropagation()">View enterprise pricing →</a>
+          </div>
+        </div>
+        <div class="inline-error" id="role-error">Please select a role</div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">Log In</button>
+    </form>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

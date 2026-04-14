@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IncomeChart — Test Harness</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0A1628;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      font-family: 'DM Sans', system-ui, sans-serif;
+    }
+
+    #income-chart-mount {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .test-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .test-btn {
+      background: #1E2D45;
+      color: #94A3B8;
+      border: 1px solid #2A3D55;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .test-btn:hover {
+      background: #2A3D55;
+      color: #ffffff;
+    }
+
+    .test-label {
+      color: #4A5D75;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mount point for the chart component -->
+  <div id="income-chart-mount"></div>
+
+  <!-- Test controls (harness only — not part of production dashboard) -->
+  <div class="test-controls">
+    <button class="test-btn" onclick="handleLogData()">Log Data</button>
+    <button class="test-btn" onclick="handleSimulateGrowth()">Simulate Growth</button>
+    <button class="test-btn" onclick="handleSimulateDip()">Simulate Dip</button>
+  </div>
+  <p class="test-label">Test harness — not production UI</p>
+
+  <!-- Dependencies: Chart.js → mockData → incomeChart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/frontend/data/mockData.js"></script>
+  <script src="/frontend/dashboard/components/incomeChart.js"></script>
+
+  <script>
+    function handleLogData() {
+      const income = mockData.monthly_income;
+      const avg    = income.length ? Math.round(income.reduce((a, b) => a + b, 0) / income.length) : 0;
+      const peak   = income.length ? Math.max(...income) : 0;
+      const latest = income.length ? income[income.length - 1] : 0;
+      console.log('monthly_income:', income);
+      console.log('Avg:', avg, 'Peak:', peak, 'Latest:', latest);
+    }
+
+    function handleSimulateGrowth() {
+      const monthly_income = [2800, 3200, 3600, 4100, 4800];
+      console.log('Simulating income data:', monthly_income);
+      renderIncomeChart({ ...mockData, monthly_income });
+    }
+
+    function handleSimulateDip() {
+      const monthly_income = [4200, 3100, 2600, 3800];
+      console.log('Simulating income data:', monthly_income);
+      renderIncomeChart({ ...mockData, monthly_income });
+    }
+  </script>
+
+</body>
+</html>

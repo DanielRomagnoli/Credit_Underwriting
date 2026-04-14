@@ -1,0 +1,306 @@
+FRONTEND FILE STRUCTURE (COOPER)
+
+Goal:
+Build the full UI for both gig workers (consumer) and businesses (lenders).
+
+NOTES:
+HTML = STRUCTURE
+JS = LOGIC + DATA
+
+How you should work:
+1. Create HTML first, view the structure and make sure looks good
+2. Pull data from js, and test logic
+
+How to test:
+go to frontend
+npx serve (May have to do this if not installed: 
+npm install -g serve
+serve .)
+
+Steps:
+1. Build HTML structure
+2. Connect JS logic
+3. Inject mock data
+4. Verify visually + console
+5. Move on
+
+Test at every step
+
+FRONTEND FILE STRUCTURE + APP FLOW (COOPER)
+
+Goal:
+Build a complete UI for:
+1. Gig Workers (Consumers)
+2. Businesses (Lenders)
+
+Follow BOTH:
+- File structure
+- Navigation flow
+
+--------------------------------------------------
+CORE SETUP
+--------------------------------------------------
+
+/frontend
+  index.html      → root entry (loads router)
+  main.js         → initializes app + routing
+  styles.css      → global styles
+
+--------------------------------------------------
+AUTHENTICATION
+--------------------------------------------------
+
+/frontend/auth
+  auth.html       → login + signup page
+  login.js        → handles:
+                      - login
+                      - signup
+                      - role selection
+                      - redirect after login
+
+REQUIREMENTS:
+- Fields:
+  - email
+  - password
+- Role selector:
+  - Gig Worker
+  - Business
+
+FLOW:
+- Login → redirect based on role:
+    Gig Worker → landing.html
+    Business → lender.html
+
+- Sign Up → redirect to:
+    /subscription/pricing.html
+
+--------------------------------------------------
+SUBSCRIPTION FLOW
+--------------------------------------------------
+
+/frontend/subscription
+  pricing.html    → plan selection page
+  pricing.js      → handles plan selection
+
+REQUIREMENTS:
+- Show plans:
+  - Consumer
+  - Business
+- "Select Plan" button
+
+FLOW:
+- After selecting:
+    Gig Worker → landing.html
+    Business → lender.html
+
+IMPORTANT:
+- Subscription page ONLY appears after sign up
+
+--------------------------------------------------
+LANDING + DATA INPUT (GIG WORKER)
+--------------------------------------------------
+
+/frontend/landing
+  landing.html    → first page after login
+  landing.js      → handles:
+                      - connect bank click
+                      - upload trigger
+
+/frontend/components
+  connectModal.js → popup for bank connection
+  upload.js       → file upload logic
+
+REQUIREMENTS:
+
+landing.html must include:
+- Title
+- Button: "Connect Bank"
+- Button: "Upload Data"
+
+connectModal.js:
+- Opens modal
+- Shows:
+    - RBC
+    - TD
+    - Scotiabank
+    - BMO
+    - ...
+- "Powered by Plaid"
+- Close button
+
+upload.js:
+- Drag & drop area
+- Upload button
+
+FLOW:
+- Click "Connect Bank"
+    → open modal
+    → close modal
+    → stay on landing
+
+- Click "Upload Data"
+    → upload CSV
+    → go to dashboard.html
+
+--------------------------------------------------
+CONSUMER DASHBOARD
+--------------------------------------------------
+
+/frontend/dashboard
+  dashboard.html
+  dashboard.js
+
+Components:
+
+/frontend/dashboard/components
+  scoreCard.js
+  incomeChart.js
+  breakdownChart.js
+  forecastBox.js
+  insightsBox.js
+
+REQUIREMENTS:
+
+dashboard.html must include:
+
+1. Score Card
+   - Uses: mockData.gss_score
+   - Show risk level
+
+2. Income Chart
+   - Uses: mockData.monthly_income
+
+3. Breakdown Chart
+   - Uses: mockData.income_breakdown
+
+4. Forecast Box
+   - Uses: mockData.forecast
+
+5. Insights Box
+   - Uses: mockData.insights
+
+FLOW:
+- After upload → go here
+- Button: "View Loan Readiness"
+    → loan.html
+
+--------------------------------------------------
+LOAN READINESS
+--------------------------------------------------
+
+/frontend/loan
+  loan.html
+  loan.js
+
+REQUIREMENTS:
+- Show:
+  - Approval probability
+  - Suggested rate
+  - Risk explanation
+
+FLOW:
+- From dashboard → go here
+- Button: "Back to Dashboard"
+    → dashboard.html
+
+--------------------------------------------------
+BUSINESS (LENDER FLOW)
+--------------------------------------------------
+
+/frontend/lender
+  lender.html
+  lender.js
+
+/frontend/lender
+  applicant.html
+  applicant.js
+
+REQUIREMENTS:
+
+lender.html:
+- Table with:
+  - Name
+  - Score
+  - Risk
+  - Income
+
+FLOW:
+- Login as Business → land here
+
+- Click on applicant:
+    → applicant.html
+
+--------------------------------------------------
+
+applicant.html:
+- Show:
+  - Income chart
+  - Breakdown
+  - Score explanation
+
+FLOW:
+- Button: "Back"
+    → lender.html
+
+--------------------------------------------------
+DATA HANDLING
+--------------------------------------------------
+
+/frontend/data
+  mockData.js (Given by dan)
+
+REQUIREMENTS:
+
+mockData.js must export:
+
+const mockData = {
+  gss_score,
+  risk_level,
+  monthly_income,
+  income_breakdown,
+  forecast,
+  insights
+}
+
+RULE:
+- ALL UI must use mockData
+- NO hardcoded values
+
+--------------------------------------------------
+ROUTING / NAVIGATION
+--------------------------------------------------
+
+/frontend/router.js
+
+RESPONSIBILITY:
+- Handle navigation between pages
+
+ROUTES:
+
+/auth/auth.html
+→ login
+
+/frontend/subscription/pricing.html
+→ after signup
+
+/frontend/landing/landing.html
+→ consumer home
+
+/frontend/dashboard/dashboard.html
+→ after upload
+
+/frontend/loan/loan.html
+→ loan page
+
+/frontend/lender/lender.html
+→ business home
+
+/frontend/lender/applicant.html
+→ applicant detail
+
+/frontend/apply/apply.js handles applying to lender
+/frontend/data/application.js -> stores applicants (fake Database)
+has functions addApplication() and getApplicationsByLender()
+
+apply.js triggered from dashboard creates application object (JSON)
+

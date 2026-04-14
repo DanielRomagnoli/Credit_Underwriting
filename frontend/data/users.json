@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Sarah Mitchell",
+    "email": "sarah.mitchell@easyfinancial.com",
+    "password": "Lender$2026Mx",
+    "role": "business_lender",
+    "createdAt": "2026-03-21T21:05:15.145Z"
+  },
+  {
+    "name": "Kate B",
+    "email": "coopermckay1@gmail.com",
+    "password": "1Cooper!",
+    "role": "gig_worker",
+    "createdAt": "2026-03-22T03:43:47.591Z"
+  },
+  {
+    "name": "Reid K",
+    "email": "dansromagnoli@gmail.com",
+    "password": "1Cooper!",
+    "role": "gig_worker",
+    "createdAt": "2026-03-22T04:00:55.210Z"
+  },
+  {
+    "name": "Nina A",
+    "email": "nathan@gmail.com",
+    "password": "1Cooper!",
+    "role": "gig_worker",
+    "createdAt": "2026-03-22T04:05:20.501Z"
+  },
+  {
+    "name": "David O",
+    "email": "dwesgaafeaWDFg",
+    "password": "@fawdfve3",
+    "role": "gig_worker",
+    "createdAt": "2026-03-22T08:10:42.736Z"
+  },
+  {
+    "name": "Ashley Kennedy",
+    "email": "Ashley.kennedy@cash4less.com",
+    "password": "1Cooper!",
+    "role": "business_lender",
+    "createdAt": "2026-03-21T21:05:15.145Z"
+  },
+  {
+    "name": "Micheal Kim",
+    "email": "Micheal.kim@sunlife.com",
+    "password": "1Cooper!",
+    "role": "business_lender",
+    "createdAt": "2026-03-21T21:05:15.145Z"
+  },
+  {
+    "name": "Daniel Romagnoli",
+    "email": "roma9868@mylaurier.ca",
+    "password": "dawdaLusby007$",
+    "role": "gig_worker",
+    "createdAt": "2026-03-22T20:29:26.776Z"
+  },
+  {
+    "name": "Guido Romagnoli",
+    "email": "guido.romagnoli@gmail.com",
+    "password": "Daniel123!",
+    "role": "gig_worker",
+    "createdAt": "2026-03-22T21:49:30.891Z"
+  },
+  {
+    "name": "Tyler Greenwood",
+    "email": "Tylergreenwood@gmail.com",
+    "password": "Tyler123!",
+    "role": "gig_worker",
+    "createdAt": "2026-03-27T17:34:59.449Z"
+  }
+]
